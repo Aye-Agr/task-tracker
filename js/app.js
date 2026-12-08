@@ -6,6 +6,8 @@ const taskDescription = document.querySelector("#task-description");
 const taskList = document.querySelector("#task-list");
 const taskCount = document.querySelector("#task-count");
 const formMessage = document.querySelector("#form-message");
+const searchInput = document.querySelector("#search-input");
+const statusFilter = document.querySelector("#status-filter");
 
 // 2. Application state
 
@@ -17,19 +19,47 @@ function renderTasks() {
 
     taskList.replaceChildren();
 
-    taskCount.textContent = `Total tasks: ${tasks.length}`;
+    const searchTerm = searchInput.value.trim().toLowerCase();
 
-    if (tasks.length === 0) {
+    const selectedStatus = statusFilter.value;
+
+    const filteredTasks = tasks.filter(function (task) {
+
+        const matchesSearch = task.title
+            .toLowerCase()
+            .includes(searchTerm);
+
+        const matchesStatus =
+            selectedStatus === "all" ||
+            task.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    taskCount.textContent =
+        `Showing ${filteredTasks.length} of ${tasks.length} tasks`;
+
+    if (filteredTasks.length === 0) {
 
         const emptyMessage = document.createElement("li");
 
-        emptyMessage.textContent = "No tasks yet. Create your first task.";
+        emptyMessage.textContent =
+            "No matching tasks found.";
+
         emptyMessage.classList.add("empty-message");
 
         taskList.appendChild(emptyMessage);
 
         return;
     }
+
+    filteredTasks.forEach(function (task) {
+
+        // Keep your existing task-rendering code here:
+        // title, description, status button,
+        // edit button, delete button.
+
+    });
 
     tasks.forEach(function (task) {
 
@@ -208,5 +238,7 @@ taskForm.addEventListener("submit", function (event) {
 });
 
 // 5. Initial rendering
+searchInput.addEventListener("input", renderTasks);
 
+statusFilter.addEventListener("change", renderTasks);
 renderTasks();

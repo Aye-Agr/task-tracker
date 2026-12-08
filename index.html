@@ -48,6 +48,17 @@
             <h2>My Tasks</h2>
 
             <p id="task-count">Total tasks: 0</p>
+            <div class="task-controls">
+
+                <input type="text" id="search-input" placeholder="Search tasks...">
+
+                <select id="status-filter">
+                    <option value="all">All tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+            </div>
 
             <ul id="task-list" aria-live="polite"></ul>
         </section>

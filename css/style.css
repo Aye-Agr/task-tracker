@@ -109,3 +109,29 @@ button:hover {
         padding: 16px;
     }
 }
+
+.task-controls {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.task-controls input,
+.task-controls select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.task-controls input {
+    flex: 1;
+}
+
+@media (max-width: 600px) {
+
+    .task-controls {
+        flex-direction: column;
+    }
+
+}
