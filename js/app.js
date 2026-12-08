@@ -87,6 +87,40 @@ function renderTasks() {
         });
 
         listItem.appendChild(editButton);
+        // Create delete button
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function () {
+
+            const confirmed = confirm(
+                `Are you sure you want to delete "${task.title}"?`
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            // Remove the selected task
+            const taskIndex = tasks.findIndex(function (item) {
+                return item.id === task.id;
+            });
+
+            if (taskIndex === -1) {
+                return;
+            }
+
+            tasks.splice(taskIndex, 1);
+
+            // Save updated tasks
+            saveTasks(tasks);
+
+            // Refresh interface
+            renderTasks();
+        });
+
+        listItem.appendChild(deleteButton);
 
         // Create completion button
         const statusButton = document.createElement("button");
