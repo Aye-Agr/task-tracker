@@ -11,12 +11,101 @@ body {
     color: #222;
 }
 
-header {
+.header {
     margin-bottom: 30px;
 }
 
-#task-section {
+.header h1 {
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #666;
+}
+
+.container {
+    display: grid;
+    gap: 24px;
+}
+
+.task-form-section,
+.task-list-section {
     padding: 24px;
     background: white;
     border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#form-message {
+    color: #dc2626;
+}
+
+#task-list {
+    padding: 0;
+    list-style: none;
+}
+
+.task-item {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.task-item h3 {
+    margin: 0 0 8px;
+}
+
+.task-item p {
+    margin: 0;
+    color: #666;
+}
+
+.empty-message {
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    .task-form-section,
+    .task-list-section {
+        padding: 16px;
+    }
 }
