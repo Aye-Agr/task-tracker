@@ -1,5 +1,5 @@
 // 1. Select HTML elements
-
+import { saveTasks, loadTasks } from "./storage.js";
 const taskForm = document.querySelector("#task-form");
 const taskTitle = document.querySelector("#task-title");
 const taskDescription = document.querySelector("#task-description");
@@ -9,7 +9,7 @@ const formMessage = document.querySelector("#form-message");
 
 // 2. Application state
 
-const tasks = [];
+const tasks = loadTasks();
 
 // 3. Display tasks
 
@@ -40,6 +40,34 @@ function renderTasks() {
         title.textContent = task.title;
 
         listItem.appendChild(title);
+        // Display task status
+        const status = document.createElement("p");
+        status.textContent = `Status: ${task.status}`;
+
+        listItem.appendChild(status);
+
+        // Create completion button
+        const statusButton = document.createElement("button");
+
+        statusButton.textContent =
+            task.status === "pending" ? "Complete" : "Reopen";
+
+        statusButton.addEventListener("click", function () {
+
+            if (task.status === "pending") {
+                task.status = "completed";
+            } else {
+                task.status = "pending";
+            }
+
+            task.updatedAt = new Date().toISOString();
+
+            saveTasks(tasks);
+
+            renderTasks();
+        });
+
+        listItem.appendChild(statusButton);
 
         if (task.description) {
 
@@ -87,6 +115,7 @@ taskForm.addEventListener("submit", function (event) {
     // Update application state
 
     tasks.push(newTask);
+    saveTasks(tasks);
 
     // Update the interface
 
