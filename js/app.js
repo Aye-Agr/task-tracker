@@ -45,6 +45,48 @@ function renderTasks() {
         status.textContent = `Status: ${task.status}`;
 
         listItem.appendChild(status);
+        // Create edit button
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", function () {
+
+            const newTitle = prompt("Enter the new task title:", task.title);
+
+            if (newTitle === null) {
+                return;
+            }
+
+            const updatedTitle = newTitle.trim();
+
+            if (updatedTitle === "") {
+                alert("Task title cannot be empty.");
+                return;
+            }
+
+            const newDescription = prompt(
+                "Enter the new description:",
+                task.description
+            );
+
+            if (newDescription === null) {
+                return;
+            }
+
+            // Update the existing task
+            task.title = updatedTitle;
+            task.description = newDescription.trim();
+            task.updatedAt = new Date().toISOString();
+
+            // Persist changes
+            saveTasks(tasks);
+
+            // Refresh interface
+            renderTasks();
+        });
+
+        listItem.appendChild(editButton);
 
         // Create completion button
         const statusButton = document.createElement("button");
